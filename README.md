@@ -1,11 +1,11 @@
 # LPCVC2026-Track3-OptimAI-1st
 
 🥇 **1st Place, LPCVC 2026 Track 3 — AI-Generated Image Detection**
-ECV Workshop @ CVPR 2026, Denver
+Presented at the ECV Workshop @ CVPR 2026, Denver (no proceedings paper)
 
-| Model           | TPS    | Server Score |
-| --------------- | ------ | ------------ |
-| OptimAI (ours)  | 30.48  | **0.827**    |
+| Model           | TPS    | Leaderboard score | Winners page |
+| --------------- | ------ | ----------------- | ------------ |
+| OptimAI (ours)  | 30.48  | **0.827**         | **0.831**    |
 
 [Official Results](https://lpcv.ai/2026LPCVC/winners/) · [Competition Page](https://lpcv.ai/2026LPCVC/tracks/track3/)
 
@@ -27,8 +27,8 @@ ECV Workshop @ CVPR 2026, Denver
 ## 1. Overview
 
 A LoRA-fine-tuned Qwen2-VL-2B-Instruct model, quantized via Qualcomm AIMET
-to W4A16 and exported as a QNN binary for the Snapdragon 8 Gen 5 mobile
-device target.
+(W4A16 decoder, W8A16 vision encoder) and exported as a QNN binary for the
+Snapdragon 8 Elite Gen 5 Mobile target.
 
 ```
 raw images → annotation → train → evaluate → quantize → submit
@@ -46,7 +46,7 @@ LPCVC2026-Track3-OptimAI-1st/
 ├── quantize/          # Stage 3: AIMET → QNN packaging
 ├── prompts/           # Stage 1 / Stage 2 prompt templates
 ├── docs/              # Detailed walk-throughs
-├── best_weights/      # Local-only (use HuggingFace or GitHub Release for artifacts)
+├── best_weights/      # Local-only (adapter and training data: see the Hugging Face links below)
 ├── requirements.txt
 ├── LICENSE
 └── README.md
@@ -59,9 +59,11 @@ LPCVC2026-Track3-OptimAI-1st/
 | Asset                         | Location |
 | ----------------------------- | -------- |
 | Final LoRA adapter            | 🤗 [`gnzrg25/Qwen2VL-2B-AIGID-LoRA`](https://huggingface.co/gnzrg25/Qwen2VL-2B-AIGID-LoRA) |
-| Merged FP16 model (optional)  | 🤗 [`gnzrg25/Qwen2VL-2B-AIGID-merged`](https://huggingface.co/gnzrg25/Qwen2VL-2B-AIGID-merged) |
 | Training dataset (JSONL)      | 🤗 [`gnzrg25/LPCVC2026-Track3-Finetune-64k`](https://huggingface.co/datasets/gnzrg25/LPCVC2026-Track3-Finetune-64k) |
-| Submission binary             | 📦 [GitHub Release `v1.0-lpcvc2026-winner`](https://github.com/Ganzooo/LPCVC2026-Track3-OptimAI-1st/releases) |
+
+The quantized device binaries of the submission are not included in this release.
+The labeling request in `annotation/generate_training_labels_qwen35.py` is an edited version of the May 2026
+request; the request that produced the April 64K training targets was not recorded.
 
 ---
 
@@ -77,7 +79,7 @@ pip install -r requirements.txt
 ### 4.2 Stage 1 — Annotation
 
 ```bash
-# Launch a Qwen3.5-VL-35B-A3B teacher on a separate vLLM server (see annotation/README.md)
+# Launch a Qwen3.5-35B-A3B teacher on a separate vLLM server (see annotation/README.md)
 bash annotation/run_label_generation.sh
 ```
 
@@ -122,7 +124,7 @@ Final training configuration:
 | Sequence length        | 2048           |
 | Image resolution       | 342 × 512      |
 
-Run `bash train/run_finetune_h200.sh qwen35_64k`. Expected server score: ~0.827.
+Run `bash train/run_finetune_h200.sh qwen35_64k`. The submitted entry scored 0.827 on the leaderboard and is listed at 0.831 on the organizers' winners page.
 
 ---
 
@@ -133,17 +135,19 @@ MIT — see [LICENSE](LICENSE).
 Third-party components:
 - Qwen2-VL-2B-Instruct (Apache 2.0, Alibaba)
 - Qualcomm AIMET (BSD-3)
+- `prompts/stage1_baseline.txt` and `prompts/stage2_baseline.txt` come from the organizers' LPCVC 2026 Track 3 sample solution and are not covered by the MIT license.
 
 ---
 
 ## 7. Citation
 
 ```bibtex
-@inproceedings{optimai2026lpcvc,
-  title     = {OptimAI: 1st Place Solution for LPCVC 2026 Track 3},
-  author    = {{OptimAI Team}},
-  booktitle = {ECV Workshop @ CVPR},
-  year      = {2026}
+@misc{optimai2026lpcvc,
+  title        = {{LPCVC2026-Track3-OptimAI-1st}: Code of the First-Place Entry in {LPCVC} 2026 Track 3},
+  author       = {{OptimAI Team}},
+  howpublished = {GitHub repository},
+  year         = {2026},
+  url          = {https://github.com/Ganzooo/LPCVC2026-Track3-OptimAI-1st}
 }
 ```
 
@@ -151,5 +155,5 @@ Third-party components:
 
 ## 8. Acknowledgments
 
-LPCVC organizers, Qualcomm AI Research, Alibaba Qwen team, Meta Infinity,
-DeepSeek JanusPro.
+LPCVC organizers, Qualcomm AI Research, Alibaba Qwen team, ByteDance (Infinity),
+DeepSeek (Janus-Pro).

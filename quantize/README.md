@@ -1,7 +1,7 @@
 # Stage 3 — Quantization & Submission
 
 We use Qualcomm AIMET Pro to quantize the merged model to W4A16 and
-export a QNN binary for Snapdragon 8 Gen 5.
+export a QNN binary for Snapdragon 8 Elite Gen 5 Mobile.
 
 See [`docs/quantization-aimet.md`](../docs/quantization-aimet.md) for the
 workflow overview.

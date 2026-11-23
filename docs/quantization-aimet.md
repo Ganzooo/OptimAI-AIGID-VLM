@@ -1,7 +1,7 @@
 # Quantization (AIMET → QNN)
 
 We use **Qualcomm AIMET Pro** to quantize the merged Qwen2-VL-2B-Instruct
-model to **W4A16** and export a **QNN binary** for the Snapdragon 8 Gen 5
+model to **W4A16** and export a **QNN binary** for the Snapdragon 8 Elite Gen 5 Mobile
 mobile device target.
 
 Toolkit documentation: <https://quic.github.io/aimet-pages/>

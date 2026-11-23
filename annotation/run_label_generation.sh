@@ -22,7 +22,7 @@ echo ""
 # - Saves progress to progress.jsonl (resumable)
 python annotation/generate_training_labels_qwen35.py \
     --server ${SERVER_URL} \
-    --model Qwen/Qwen2.5-VL-72B-Instruct \
+    --model Qwen/Qwen3.5-35B-A3B \
     --sample_n 1000 \
     --output_dir finetune_data_labeled
 

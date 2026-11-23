@@ -4,7 +4,7 @@ Generate the teacher-labelled training dataset.
 
 ## Pipeline
 
-1. Launch a Qwen3.5-VL-35B-A3B teacher (vLLM, separate host).
+1. Launch a Qwen3.5-35B-A3B teacher (vLLM, separate host).
 2. Run `run_label_generation.sh` from this folder to call the teacher
    across your image pool. Output: per-class JSONL annotations.
 3. (Optional) Add synthetic images via `generate_janus_images.py` and

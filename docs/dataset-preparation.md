@@ -8,7 +8,7 @@ This guide reproduces the 64k training dataset
 - Source image pool: a directory of real photographs (e.g. COCO `train2017`)
   plus AI-generated images (e.g. DiffusionDB, Chameleon, AIGIQA).
 - A separate machine with ≥4× H200 or A100 80GB GPUs to host the
-  Qwen3.5-VL-35B-A3B teacher.
+  Qwen3.5-35B-A3B teacher.
 - `vllm`, `openai` Python clients on the labelling client machine.
 
 ## Step 1 — Launch the teacher
